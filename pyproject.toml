@@ -1,19 +1,17 @@
-[tool.poetry]
-name = "wgnetns"
-version = "2.3.6"
-description = "wg-quick for network namespaces"
-authors = ["dadevel <dadevel@disroot.org>"]
+[project]
+name = "wg-netns"
+version = "2.3.7"
+description = ""
 license = "MIT"
+readme = "README.md"
+requires-python = ">=3.7"
+dependencies = [
+    "pyyaml>=6.0.0",
+]
 
-[tool.poetry.scripts]
-wg-netns = "wgnetns.main:main"
-
-[tool.poetry.dependencies]
-python = "^3.7"
-pyyaml = "^6.0"
-
-[tool.poetry.dev-dependencies]
+[project.scripts]
+wg-netns = "wg_netns.main:main"
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
