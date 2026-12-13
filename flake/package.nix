@@ -1,11 +1,11 @@
 {
   perSystem = {pkgs, ...}: let
     wg-netns = pkgs.python3Packages.buildPythonApplication {
-      name = "wg-netns";
-      version = "2.3.5";
+      pname = "wg-netns";
+      version = "2.3.7";
       pyproject = true;
 
-      nativeBuildInputs = [pkgs.python3Packages.poetry-core];
+      build-system = [pkgs.python3Packages.uv-build];
 
       dependencies = with pkgs.python3Packages; [pyyaml];
 
