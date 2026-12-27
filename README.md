@@ -215,6 +215,18 @@ Start a dedicated Firefox profile with working audio inside the netns created by
 sudo ip netns exec ns-example sudo -u "$USER" "HOME=$HOME" "PULSE_SERVER=/run/user/$(id -u)/pulse/native" "PULSE_COOKIE=$HOME/.config/pulse/cookie" firefox -P vpn
 ~~~
 
+### Checking for DNS Leaks
+
+When your profile sets `dns-server`, wg-netns writes those servers to `/etc/netns/<name>/resolv.conf`. Without it, the netns uses the DNS servers of the default netns, which usually means your ISP or local router.
+You can confirm which resolver is configured from a shell in the netns.
+
+~~~ bash
+ip netns exec ns-example cat /etc/resolv.conf
+~~~
+
+To see which resolvers really answer your queries, open a DNS leak test such as [dnsleaktest.com](https://www.dnsleaktest.com/) or [anonymflow.com/en/tools/dns-leak-test](https://www.anonymflow.com/en/tools/dns-leak-test) in a browser started inside the netns (see above and below).
+Only the resolvers of your VPN provider should be listed. If your ISP or a resolver from your default netns appears, check the `systemd-resolved` note from the setup section.
+
 ### Chromium-based Browsers in Network Namespace
 
 If you have no other open Chromium window you can use the following command to get a browser instance in the *ns-example* namespace.
